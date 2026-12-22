@@ -307,4 +307,31 @@ class RepositoryScanningTest {
             errorsReported
         )
     }
+
+    @Test
+    fun kar() {
+        buildRepository(
+            "org/jetbrains/kotlinx/kotlinx-io-bytestring/0.8.4/kotlinx-io-bytestring-0.8.4.kar.xz",
+            "org/jetbrains/kotlinx/kotlinx-io-bytestring/0.8.4/kotlinx-io-bytestring-0.8.4.kar.xz.asc",
+            "org/jetbrains/kotlinx/kotlinx-io-bytestring/0.8.4/kotlinx-io-bytestring-0.8.4.kar.xz.md5",
+
+        )
+
+        val root = repositoryRoot.toPath()
+
+        val results = root.scanRepository(SnapshotResolutionStrategy.LATEST_FILE) { file, exception ->
+            fail("Reported error for: $file: $exception")
+        }
+        assertEquals(1, results.size)
+        results.first().artifacts.single().let { artifact ->
+            assertEquals(
+                "kotlinx-io-bytestring-0.8.4.kar.xz",
+                artifact.artifact.fileName
+            )
+            assertTrue(artifact.artifact.classifier.isEmpty())
+            assertEquals("kar.xz", artifact.artifact.extension)
+            assertTrue(artifact.isSigned)
+            assertTrue(artifact.hasChecksums)
+        }
+    }
 }

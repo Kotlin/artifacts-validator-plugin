@@ -27,6 +27,11 @@ class ArtifactRulesTest {
                 ArtifactRule("org.example", "artifact", "sources", "jar"),
                 ArtifactRule("org.example", "artifact", "javadoc", "jar"),
             ),
+            "org.example:artifact/.kar.xz,sources.jar,javadoc.jar" to setOf(
+                ArtifactRule("org.example", "artifact", "", "kar.xz"),
+                ArtifactRule("org.example", "artifact", "sources", "jar"),
+                ArtifactRule("org.example", "artifact", "javadoc", "jar"),
+            )
         )
 
         string2rules.forEach { (line, parsedRules) ->
@@ -51,7 +56,6 @@ class ArtifactRulesTest {
             "org.example:/.pom" to "Artifact ID could not be empty, was: \"org.example:/.pom\"",
             "org.example:artifact/" to "List of classifiers/extensions could not be empty, was: \"org.example:artifact/\"",
             "org.example:artifact/pom" to "Classifier/extension pair should have following format: classifier.extension or .extensions. Was \"pom\" in \"org.example:artifact/pom\"",
-            "org.example:artifact/pom.pom.pom" to "Classifier/extension pair should have following format: classifier.extension or .extensions. Was \"pom.pom.pom\" in \"org.example:artifact/pom.pom.pom\"",
             "org.example:artifact/." to "Classifier/extension pair should have following format: classifier.extension or .extensions. Was \".\" in \"org.example:artifact/.\"",
         )
 

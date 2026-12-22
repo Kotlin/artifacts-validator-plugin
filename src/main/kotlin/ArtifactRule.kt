@@ -43,7 +43,7 @@ internal data class ArtifactRule(
 
             val rules = mutableListOf<ArtifactRule>()
             classifierAndExts.map { it.trim() }.sorted().forEach { ce ->
-                val classifierAndExtension = ce.split('.')
+                val classifierAndExtension = ce.split('.', limit = 2)
                 require(classifierAndExtension.size == 2 && classifierAndExtension[1].isNotEmpty()) {
                     "Classifier/extension pair should have following format: classifier.extension or .extensions. " +
                             "Was \"$ce\" in \"$line\""
