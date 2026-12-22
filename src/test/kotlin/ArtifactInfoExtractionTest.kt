@@ -249,4 +249,29 @@ class ArtifactInfoExtractionTest {
             )
         }
     }
+
+    @Test
+    fun testKar() {
+        assertThat(artifactInfo("org/jetbrains/kotlinx/artifact-validator-plugin/0.0.1/artifact-validator-plugin-0.0.1.kar.xz")) {
+            hasCoordinates("org.jetbrains.kotlinx", "artifact-validator-plugin", "0.0.1")
+            isRegularFile()
+            hasNoClassifier()
+            hasExtension("kar.xz")
+            hasBaseFileName("artifact-validator-plugin-0.0.1.kar.xz")
+        }
+        assertThat(artifactInfo("org/jetbrains/kotlinx/artifact-validator-plugin/0.0.1/artifact-validator-plugin-0.0.1.kar.xz.asc")) {
+            hasCoordinates("org.jetbrains.kotlinx", "artifact-validator-plugin", "0.0.1")
+            isSignatureFile()
+            hasNoClassifier()
+            hasExtension("kar.xz")
+            hasBaseFileName("artifact-validator-plugin-0.0.1.kar.xz")
+        }
+        assertThat(artifactInfo("org/jetbrains/kotlinx/artifact-validator-plugin/0.0.1/artifact-validator-plugin-0.0.1.kar.xz.sha256")) {
+            hasCoordinates("org.jetbrains.kotlinx", "artifact-validator-plugin", "0.0.1")
+            isDigestFile(ChecksumType.SHA256)
+            hasNoClassifier()
+            hasExtension("kar.xz")
+            hasBaseFileName("artifact-validator-plugin-0.0.1.kar.xz")
+        }
+    }
 }
