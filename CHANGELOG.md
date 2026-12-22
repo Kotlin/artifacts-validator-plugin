@@ -1,3 +1,9 @@
+# 0.0.3
+> Published 22 Dec 2026
+
+### Bugfixes
+- Fixed handing of checksum files generated for signature files [#12](https://github.com/Kotlin/artifacts-validator-plugin/pull/12)
+
 # 0.0.2
 > Published 25 Jun 2026
 
